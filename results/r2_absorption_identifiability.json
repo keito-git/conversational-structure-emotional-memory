@@ -1,0 +1,283 @@
+{
+ "part1": {
+  "synthetic": {
+   "rho0.3|n2": {
+    "hat_over_true": 0.0,
+    "theory": 0.0
+   },
+   "rho0.3|n3": {
+    "hat_over_true": 0.23198890928455712,
+    "theory": 0.2333333333333334
+   },
+   "rho0.3|n4": {
+    "hat_over_true": 0.3756049444694187,
+    "theory": 0.385
+   },
+   "rho0.3|n5": {
+    "hat_over_true": 0.4915367285823185,
+    "theory": 0.48929999999999996
+   },
+   "rho0.3|n10": {
+    "hat_over_true": 0.7196039084140797,
+    "theory": 0.7278908886666666
+   },
+   "rho0.3|n20": {
+    "hat_over_true": 0.8633243522115513,
+    "theory": 0.8603651987106888
+   },
+   "rho0.3|n50": {
+    "hat_over_true": 0.9463124552631996,
+    "theory": 0.9433569346105789
+   },
+   "rho0.8|n2": {
+    "hat_over_true": 0.0,
+    "theory": 0.0
+   },
+   "rho0.8|n3": {
+    "hat_over_true": 0.06621706014037404,
+    "theory": 0.06666666666666676
+   },
+   "rho0.8|n4": {
+    "hat_over_true": 0.1314582694062436,
+    "theory": 0.1266666666666667
+   },
+   "rho0.8|n5": {
+    "hat_over_true": 0.17747553523839563,
+    "theory": 0.18079999999999996
+   },
+   "rho0.8|n10": {
+    "hat_over_true": 0.39587452525176353,
+    "theory": 0.3847921208888888
+   },
+   "rho0.8|n20": {
+    "hat_over_true": 0.5957611848825336,
+    "theory": 0.6037461559149909
+   },
+   "rho0.8|n50": {
+    "hat_over_true": 0.8181401376521864,
+    "theory": 0.8163262393372055
+   }
+  },
+  "corpus": {
+   "iemocap_impro": {
+    "median_turns_per_speaker": 23.0,
+    "share_n2": 0.0,
+    "pairs_from_n_le_3": 0.0,
+    "pred_rho03": 0.8867854213584905,
+    "pred_rho08": 0.6730664226424574
+   },
+   "m3ed": {
+    "median_turns_per_speaker": 4.0,
+    "share_n2": 0.06262626262626263,
+    "pairs_from_n_le_3": 0.12089671737389912,
+    "pred_rho03": 0.5034339917010229,
+    "pred_rho08": 0.20989080413073039
+   },
+   "emotionlines_friends": {
+    "median_turns_per_speaker": 3.0,
+    "share_n2": 0.2106145251396648,
+    "pairs_from_n_le_3": 0.2414099150500824,
+    "pred_rho03": 0.442860171776468,
+    "pred_rho08": 0.17910005476976343
+   },
+   "dailydialog_llm": {
+    "median_turns_per_speaker": 4.0,
+    "share_n2": 0.23517304467144381,
+    "pairs_from_n_le_3": 0.2077844233350273,
+    "pred_rho03": 0.4561699552041032,
+    "pred_rho08": 0.1853346232432395
+   },
+   "emorynlp": {
+    "median_turns_per_speaker": 3.0,
+    "share_n2": 0.17648953301127215,
+    "pairs_from_n_le_3": 0.1582067033085462,
+    "pred_rho03": 0.5196039911422052,
+    "pred_rho08": 0.22990502535883725
+   }
+  }
+ },
+ "part2": {
+  "rho0.3|one_dialogue|n2": {
+   "oracle": 0.0475,
+   "fitted": 0.0525,
+   "decay": 0.05,
+   "w1": 0.05,
+   "kl_per_speaker_nats": 3.289035710452026e-16
+  },
+  "rho0.3|one_dialogue|n3": {
+   "oracle": 0.0425,
+   "fitted": 0.1125,
+   "decay": 0.0,
+   "w1": 0.025,
+   "kl_per_speaker_nats": 0.07650334059976449
+  },
+  "rho0.3|one_dialogue|n5": {
+   "oracle": 0.3075,
+   "fitted": 0.1775,
+   "decay": 0.105,
+   "w1": 0.2325,
+   "kl_per_speaker_nats": 0.36553416812726036
+  },
+  "rho0.3|one_dialogue|n10": {
+   "oracle": 0.77,
+   "fitted": 0.6775,
+   "decay": 0.35,
+   "w1": 0.575,
+   "kl_per_speaker_nats": 1.4718307933837096
+  },
+  "rho0.3|one_dialogue|n20": {
+   "oracle": 0.99,
+   "fitted": 0.985,
+   "decay": 0.6275,
+   "w1": 0.85,
+   "kl_per_speaker_nats": 3.7280648702995993
+  },
+  "rho0.3|one_dialogue|n50": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 0.955,
+   "w1": 0.9975,
+   "kl_per_speaker_nats": 10.468835093038834
+  },
+  "rho0.3|one_dialogue|n100": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 0.9975,
+   "w1": 1.0,
+   "kl_per_speaker_nats": 20.384673639899464
+  },
+  "rho0.3|fixed_2000_turns|n2": {
+   "oracle": 0.06,
+   "fitted": 0.065,
+   "decay": 0.05,
+   "w1": 0.06
+  },
+  "rho0.3|fixed_2000_turns|n3": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.3|fixed_2000_turns|n5": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.3|fixed_2000_turns|n10": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.3|fixed_2000_turns|n20": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.3|fixed_2000_turns|n50": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.3|fixed_2000_turns|n100": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|one_dialogue|n2": {
+   "oracle": 0.0175,
+   "fitted": 0.0475,
+   "decay": 0.05,
+   "w1": 0.05,
+   "kl_per_speaker_nats": 1.9095836023552692e-16
+  },
+  "rho0.6|one_dialogue|n3": {
+   "oracle": 0.115,
+   "fitted": 0.1375,
+   "decay": 0.0,
+   "w1": 0.015,
+   "kl_per_speaker_nats": 0.10928464343968805
+  },
+  "rho0.6|one_dialogue|n5": {
+   "oracle": 0.505,
+   "fitted": 0.44,
+   "decay": 0.25,
+   "w1": 0.3825,
+   "kl_per_speaker_nats": 0.6792699792589652
+  },
+  "rho0.6|one_dialogue|n10": {
+   "oracle": 0.9575,
+   "fitted": 0.935,
+   "decay": 0.5625,
+   "w1": 0.89,
+   "kl_per_speaker_nats": 2.906276623502437
+  },
+  "rho0.6|one_dialogue|n20": {
+   "oracle": 1.0,
+   "fitted": 0.9975,
+   "decay": 0.8675,
+   "w1": 1.0,
+   "kl_per_speaker_nats": 8.933946793900441
+  },
+  "rho0.6|one_dialogue|n50": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 0.9975,
+   "w1": 1.0,
+   "kl_per_speaker_nats": 26.383773809531785
+  },
+  "rho0.6|one_dialogue|n100": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0,
+   "kl_per_speaker_nats": 54.220476737959274
+  },
+  "rho0.6|fixed_2000_turns|n2": {
+   "oracle": 0.035,
+   "fitted": 0.05,
+   "decay": 0.05,
+   "w1": 0.075
+  },
+  "rho0.6|fixed_2000_turns|n3": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|fixed_2000_turns|n5": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|fixed_2000_turns|n10": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|fixed_2000_turns|n20": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|fixed_2000_turns|n50": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  },
+  "rho0.6|fixed_2000_turns|n100": {
+   "oracle": 1.0,
+   "fitted": 1.0,
+   "decay": 1.0,
+   "w1": 1.0
+  }
+ }
+}
