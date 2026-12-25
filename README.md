@@ -34,7 +34,7 @@ All scripts are in `src/` and write JSON files to `results/`. The JSON files use
 | False alarms under heterogeneity alone, 500 replications (Appendix B) | `r3_null_reps.py` |
 | Absorption by W1 and identifiability of state and carry-over (Propositions 4 and 5, Figure 5(a)) | `r2_absorption_identifiability.py` |
 | Identifiability in one dialogue and under a fixed budget, with a state-change model (Figure 5(b)(c), Appendix C) | `r3_budget_identifiability.py` |
-| Next speaker and turn two steps back, matched-information test (Table 9) | `pilot_C_next_speaker.py`, `r2_next_speaker_models.py`, `r1_next_speaker_nodup.py`, `r3_next_speaker_matched.py` |
+| Next speaker and turn two steps back, matched-information test (Table 7) | `pilot_C_next_speaker.py`, `r2_next_speaker_models.py`, `r1_next_speaker_nodup.py`, `r3_next_speaker_matched.py` |
 | Overlap between EmoryNLP and EmotionLines Friends | `r1_friends_emory_overlap.py` |
 | Two clocks (Figure 6) | `r1_time_axes.py` |
 | Other-dialogue null and same-script control (Table 8) | `pilot_A_null_worlds_other.py`, `pilot_iemocap_same_script.py` |
