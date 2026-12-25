@@ -26,7 +26,7 @@ FMT = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.2f}".replace("-", "\u22
 d = json.loads((RES / "r2_absorption_identifiability.json").read_text())
 tr = json.loads((RES / "r2_recovery_trunc_iemocap.json").read_text())
 b3 = json.loads((RES / "r3_budget_identifiability.json").read_text())
-fig, (a, b, cc) = plt.subplots(1, 3, figsize=(7.2, 2.5))
+fig, (a, b, cc) = plt.subplots(1, 3, figsize=(7.2, 2.95))
 nn = np.arange(2, 101)
 for rho, col in ((0.3, C1), (0.8, C2)):
     a.plot(nn, [R(n, rho) for n in nn], color=col, lw=1.3)
@@ -44,26 +44,31 @@ a.legend(fontsize=6.3, handles=[Line2D([], [], color=GREY, lw=1.3, label="Theory
          frameon=False, loc="lower right")
 a.set_xscale("log"); a.set_xticks([2, 5, 10, 20, 50, 100]); a.set_xticklabels(["2", "5", "10", "20", "50", "100"])
 a.set_xlabel("Turns per speaker $n$"); a.set_ylabel("Recovered share of carry-over")
-a.set_ylim(-0.02, 1.02); a.yaxis.set_major_formatter(FMT); a.set_title("(a) Absorption by W1", loc="left")
-ns = [2, 3, 5, 10, 20, 50, 100]
-for key, lab, ls, col in (("oracle", "Likelihood ratio, known", "-", C1), ("fitted", "Fitted likelihoods", "--", C1), ("w1", "W1 excess", "-", C2)):
-    v = np.array([b3[f"rho0.3|one_dialogue|n{n}"][f"{key}|power"] for n in ns])
-    b.fill_between(ns, np.clip(v[:, 0] - v[:, 1], 0, 1), np.clip(v[:, 0] + v[:, 1], 0, 1), color=col, alpha=0.12, lw=0)
-    b.plot(ns, v[:, 0], ls, marker="o", ms=2.6, color=col, lw=1.1, label=lab)
-b.axhline(0.05, color=GREY, lw=0.6, ls=":")
-b.set_xscale("log"); b.set_xticks(ns); b.set_xticklabels([str(n) for n in ns])
-b.set_xlabel("Turns per speaker $n$"); b.set_ylabel("Power at 5% false alarms")
-b.set_ylim(-0.02, 1.02); b.yaxis.set_major_formatter(FMT); b.set_title("(b) One dialogue, $\\rho = 0.3$", loc="left")
-b.legend(frameon=False, fontsize=6.3, loc="lower right", handlelength=1.6)
-ns3 = [2, 3, 4, 5, 10, 20, 40, 100]
-for key, lab, ls, col in (("oracle|power", "Carry-over detected", "-", C1), ("oracle|misread", "State change read as carry-over", "--", C2)):
-    v = np.array([b3[f"rho0.1|B500|n{n}"][key] for n in ns3])
-    cc.fill_between(ns3, np.clip(v[:, 0] - v[:, 1], 0, 1), np.clip(v[:, 0] + v[:, 1], 0, 1), color=col, alpha=0.12, lw=0)
-    cc.plot(ns3, v[:, 0], ls, marker="o", ms=2.6, color=col, lw=1.1, label=lab)
-cc.axhline(0.05, color=GREY, lw=0.6, ls=":")
-cc.set_xscale("log"); cc.set_xticks([2, 5, 10, 20, 40, 100]); cc.set_xticklabels(["2", "5", "10", "20", "40", "100"])
-cc.set_xlabel("Turns per speaker $n$ (500 turns in total)"); cc.set_ylabel("Rate at 5% false alarms")
-cc.set_ylim(-0.02, 1.02); cc.yaxis.set_major_formatter(FMT); cc.set_title("(c) Fixed budget, $\\rho = 0.1$", loc="left")
-cc.legend(frameon=False, fontsize=6.3, loc="center right", handlelength=1.6)
-fig.tight_layout(w_pad=1.2)
+a.set_ylim(-0.02, 1.02); a.yaxis.set_major_formatter(FMT); a.set_title("(a) How much survives W1?", loc="left")
+b4 = json.loads((RES / "r4_three_models.json").read_text())
+C3 = "#7f7f7f"
+LINES = (("test_A_vs_B|gen_B", "Carry-over detected (A vs B)", "-", C1),
+         ("test_A_vs_B|gen_Cu", "State change read as carry-over", "--", C2),
+         ("test_Cu_vs_B|gen_B", "Carry-over detected (C vs B)", "-.", C3))
+
+
+def draw(ax, keyf, ns, title, xlabel, legend_loc=None):
+    for key, lab, ls, col in LINES:
+        v = np.array([b4[keyf(n)][key] for n in ns])
+        ax.fill_between(ns, np.clip(v[:, 0] - v[:, 1], 0, 1), np.clip(v[:, 0] + v[:, 1], 0, 1), color=col, alpha=0.13, lw=0)
+        ax.plot(ns, v[:, 0], ls, marker="o", ms=2.6, color=col, lw=1.1, label=lab)
+    ax.axhline(0.05, color=GREY, lw=0.6, ls=":")
+    ax.set_xscale("log"); ticks = [n for n in ns if n in (2, 3, 5, 10, 20, 50, 100, 40)]
+    ax.set_xticks(ticks); ax.set_xticklabels([str(n) for n in ticks]); ax.minorticks_off()
+    ax.set_xlabel(xlabel); ax.set_ylabel("Rejection rate" if ax is b else "")
+    ax.set_ylim(-0.02, 1.02); ax.yaxis.set_major_formatter(FMT); ax.set_title(title, loc="left")
+    if legend_loc:
+        ax.legend(frameon=False, fontsize=6.2, loc=legend_loc, handlelength=2.0)
+
+
+draw(b, lambda n: f"rho0.3|one_dialogue|n{n}", [2, 3, 5, 10, 20, 50, 100], "(b) Separable in one dialogue?", "Turns per speaker $n$ (one dialogue, $\\rho = 0.3$)")
+draw(cc, lambda n: f"rho0.1|B500|n{n}", [2, 3, 4, 5, 10, 20, 40, 100], "(c) State change as memory?", "Turns per speaker $n$ (500 turns, $\\rho = 0.1$)")
+h, l = b.get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.6, 0.0), handlelength=2.2)
+fig.tight_layout(w_pad=1.2, rect=(0, 0.06, 1, 1))
 fig.savefig(OUT / "fig_absorption.pdf"); fig.savefig(OUT / "fig_absorption.png", dpi=200)
