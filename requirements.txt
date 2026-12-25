@@ -1,4 +1,4 @@
-# Environment used for paper E (IJAR submission, 2026-12-25). Mac M4 Max, CPU only.
+# Environment used for the paper (DMKD submission, 2026-12-25). Mac M4 Max, CPU only.
 python==3.11.3
 numpy==1.26.4
 scipy==1.17.1
